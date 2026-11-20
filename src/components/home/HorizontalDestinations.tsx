@@ -84,7 +84,7 @@ export default function HorizontalDestinations() {
             <span className="italic text-gold-400">through the valley</span>
           </h2>
           <p className="mt-6 max-w-sm text-cream-50/70">
-            From still lakes to glaciers, every corner of Kashmir has its own mood. Scroll to wander through our favourite places.
+            From still lakes to glaciers and the high passes of Ladakh, every corner has its own mood. Scroll to wander through our favourite places.
           </p>
           <p className="mt-10 hidden items-center gap-3 text-xs uppercase tracking-[0.3em] text-cream-50/50 md:flex">
             Scroll <span className="h-px w-16 bg-gold-500" /> Explore
@@ -101,7 +101,7 @@ export default function HorizontalDestinations() {
               <div data-h-img className="absolute inset-y-0 -left-[15%] w-[130%]">
                 <Image
                   src={d.image}
-                  alt={`${d.name}, Kashmir`}
+                  alt={`${d.name} — ${d.tagline}`}
                   fill
                   sizes="(min-width:768px) 45vw, 90vw"
                   className="object-cover transition-transform duration-[1.6s] ease-[var(--ease-silk)] group-hover:scale-110"

@@ -11,8 +11,8 @@ import { packageWaMessage, site } from "@/lib/site";
 import Itinerary from "./Itinerary";
 import EnquiryCard from "./EnquiryCard";
 
-// Every package is prerendered from generateStaticParams, so awaiting params here never blocks a real navigation.
-export const instant = false;
+// Only the packages listed in generateStaticParams exist in the static export.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return packages.map((p) => ({ slug: p.slug }));
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: PageProps<"/packages/[slug]">
   const pkg = packages.find((p) => p.slug === slug);
   if (!pkg) return {};
   return {
-    title: `${pkg.title} — ${pkg.duration} Kashmir Tour`,
+    title: `${pkg.title} — ${pkg.duration} ${pkg.category === "Ladakh" ? "Ladakh Tour" : pkg.category === "International" ? "Holiday Package" : "Kashmir Tour"}`,
     description: `${pkg.summary} Route: ${pkg.route.join(", ")}. Best for ${pkg.bestFor.toLowerCase()}. Enquire on WhatsApp with Blessup Holidays.`,
     alternates: { canonical: `/packages/${pkg.slug}` },
     openGraph: { title: `${pkg.title} · Blessup Holidays`, description: pkg.summary, images: [{ url: pkg.image }] },
@@ -35,13 +35,15 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
   const pkg = packages.find((p) => p.slug === slug);
   if (!pkg) notFound();
 
-  const related = packages.filter((p) => p.slug !== pkg.slug).slice(0, 3);
+  // Same-category trips first (e.g. other international holidays), then the rest.
+  const others = packages.filter((p) => p.slug !== pkg.slug);
+  const related = [...others.filter((p) => p.category === pkg.category), ...others.filter((p) => p.category !== pkg.category)].slice(0, 3);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "TouristTrip",
     name: pkg.title,
     description: pkg.summary,
-    image: pkg.image,
+    image: `${site.url}${pkg.image}`,
     url: `${site.url}/packages/${pkg.slug}`,
     touristType: pkg.bestFor,
     itinerary: {
@@ -144,7 +146,7 @@ export default async function PackagePage({ params }: PageProps<"/packages/[slug
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <Reveal>
             <p className="eyebrow text-gold-600">You may also love</p>
-            <h2 className="mt-3 font-display text-5xl font-medium text-pine-900">More Kashmir journeys</h2>
+            <h2 className="mt-3 font-display text-5xl font-medium text-pine-900">More journeys</h2>
           </Reveal>
           <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
             {related.map((p, i) => (

@@ -6,7 +6,7 @@ export const site = {
   name: "Blessup Holidays",
   tagline: "Explore Kashmir",
   description:
-    "Blessup Holidays is a Kashmir travel agency crafting handpicked tour packages to Srinagar, Gulmarg, Pahalgam, Sonamarg and beyond — houseboat stays, shikara rides, snow adventures and honeymoon escapes, planned by locals.",
+    "Blessup Holidays is a Kashmir travel agency crafting handpicked tour packages to Srinagar, Gulmarg, Pahalgam, Sonamarg and Leh Ladakh, plus holidays to Vietnam, Malaysia and Mauritius — houseboat stays, snow adventures, honeymoon escapes and private cabs, planned by locals.",
   // TODO: replace with the live domain once it is connected.
   url: "https://blessupholidays.com",
   contactPerson: "Md Taheena Kifayat",
@@ -37,6 +37,7 @@ export const nav = [
   { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/packages", label: "Packages" },
+  { href: "/transport", label: "Transport" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ] as const;
@@ -51,4 +52,8 @@ export const defaultWaMessage =
 
 export function packageWaMessage(title: string, duration?: string) {
   return `Hello Blessup Holidays! 👋\n\nI'm interested in the *${title}*${duration ? ` (${duration})` : ""} package.\n\nPlease share the itinerary, price and availability.`;
+}
+
+export function vehicleWaMessage(vehicle: string, seats?: string) {
+  return `Hello Blessup Holidays! 👋\n\nI'd like to book a *${vehicle}*${seats ? ` (${seats} seats)` : ""}.\n\nPick-up: ___\nDrop / route: ___\nDates: ___\nTravellers: ___\n\nPlease share the fare.`;
 }

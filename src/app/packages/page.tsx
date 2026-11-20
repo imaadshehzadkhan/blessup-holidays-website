@@ -7,9 +7,9 @@ import { photos } from "@/lib/data";
 import PackagesGrid from "./PackagesGrid";
 
 export const metadata: Metadata = {
-  title: "Kashmir Tour Packages — Honeymoon, Family, Winter & Offbeat",
+  title: "Tour Packages — Kashmir, Leh Ladakh, Vietnam, Malaysia & Mauritius",
   description:
-    "Browse Blessup Holidays' Kashmir tour packages: Srinagar houseboats, Gulmarg gondola, Pahalgam and Sonamarg, honeymoon specials, snow trips and offbeat Gurez. Enquire instantly on WhatsApp.",
+    "Browse Blessup Holidays' tour packages: Kashmir houseboats, Gulmarg gondola, Pahalgam and Sonamarg, Leh Ladakh road trips, and holidays to Vietnam, Malaysia and Mauritius. Enquire instantly on WhatsApp.",
   alternates: { canonical: "/packages" },
 };
 
@@ -19,8 +19,8 @@ export default function PackagesPage() {
       <PageHero
         eyebrow="Tour packages"
         title="Find your perfect"
-        accent="Kashmir escape"
-        text="Honeymoons, family holidays, snow adventures and offbeat valleys — every itinerary can be tailored to your dates and budget."
+        accent="escape"
+        text="Kashmir honeymoons and snow trips, Ladakh road adventures and island holidays abroad — every itinerary can be tailored to your dates and budget."
         image={photos.gondola}
         crumbs={[{ href: "/", label: "Home" }, { label: "Packages" }]}
       >
@@ -37,7 +37,7 @@ export default function PackagesPage() {
                 Tell us your dates and budget — we&apos;ll design a <span className="italic text-gold-300">custom itinerary</span> just for you.
               </p>
             </div>
-            <WhatsAppButton message="Hello Blessup Holidays! 👋 I'd like a custom Kashmir itinerary. My dates are ___ and we are ___ travellers.">
+            <WhatsAppButton message="Hello Blessup Holidays! 👋 I'd like a custom itinerary. My dates are ___ and we are ___ travellers.">
               Design my trip
             </WhatsAppButton>
           </Reveal>

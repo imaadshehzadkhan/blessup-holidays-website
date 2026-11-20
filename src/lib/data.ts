@@ -1,13 +1,14 @@
 /**
- * Content for destinations, packages, gallery, testimonials and FAQs.
- * Photos are free Unsplash images used as placeholders until Blessup Holidays supplies its own.
+ * Content for destinations, packages, gallery, transport fleet, testimonials and FAQs.
+ * Photos are free Unsplash images, self-hosted in /public/images (640, 1280 and 1920px WebP),
+ * used as placeholders until Blessup Holidays supplies its own.
  */
 
-export const img = (id: string, w = 1800) =>
-  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+/** Path of the largest self-hosted variant; the image loader swaps in a smaller one when it fits. */
+export const img = (id: string) => `/images/${id}-1920.webp`;
 
 export const photos = {
-  heroHouseboat: img("1595815771614-ade9d652a65d", 2400),
+  heroHouseboat: img("1595815771614-ade9d652a65d"),
   dalBoats: img("1715457573748-8e8a70b2c1be"),
   dalIsland: img("1564329494258-3f72215ba175"),
   shikaraMountain: img("1600845747913-e33543f94892"),
@@ -44,6 +45,56 @@ export const photos = {
   snowRocks: img("1726828628576-c9b4f3ba231d"),
   horseSnowPeak: img("1598091383021-15ddea10925d"),
   flowerField: img("1566837497312-7be7830ae9b1"),
+
+  // Leh Ladakh
+  pangongLake: img("1674187219704-be3cd35a80b7"),
+  pangongBlue: img("1600356033695-a003690a6351"),
+  pangongShore: img("1606857090627-27ca46667290"),
+  pangongBikes: img("1536295243470-d7cba4efab7b"),
+  ladakhReflection: img("1600438831035-48f5f196d3bf"),
+  ladakhRider: img("1581793745862-99fde7fa73d2"),
+  ladakhHighway: img("1617824077360-7a77db40aae1"),
+  ladakhMonastery: img("1636993053871-61eff06ccd36"),
+  thiksey: img("1655817347522-8e1ad84b3791"),
+  sangam: img("1619837374214-f5b9eb80876d"),
+
+  // Vietnam
+  halongSunset: img("1764645859246-8c6db98330a7"),
+  halongCruise: img("1772867342647-6e6d87a0b014"),
+  halongCave: img("1643029891412-92f9a81a8c16"),
+  hoiAnBridge: img("1787731218441-1ed95e59b54d"),
+  hoiAnRiver: img("1761150285751-c593ab20159c"),
+  hoiAnLanterns: img("1563354860-799d15199ac3"),
+  riceTerraces: img("1639153634528-ff655caa320a"),
+  vietnamValley: img("1694152490825-f48bde967113"),
+
+  // Malaysia
+  petronasNight: img("1472017053394-b29fded587cd"),
+  petronasDusk: img("1597148543182-830ef7bbb904"),
+  langkawiSkyBridge: img("1622665645573-b0b5dea09d98"),
+  langkawiIslands: img("1647878872662-50d50c74d40e"),
+  langkawiBoats: img("1556964188-45cac6af0275"),
+
+  // Mauritius
+  leMorne: img("1513415277900-a62401e19be4"),
+  leMorneReef: img("1513415431848-a433b3de449f"),
+  mauritiusSandbar: img("1686739996006-7c2cdff5d34c"),
+  mauritiusPalms: img("1537640685236-a9df2496e232"),
+  mauritiusResort: img("1582574643306-d00ea3f7d49b"),
+  chamarelFalls: img("1768735693726-4aead6ae541d"),
+  palmBeach: img("1768737677059-842c098dd87d"),
+
+  // Transport (representative photos)
+  innova: img("1748215210939-ad8b6c8c086d"),
+  sedanRoad: img("1769430636157-e202a5e65461"),
+  suvPass: img("1574701427742-acc058398496"),
+  suvLadakh: img("1663006164097-035b8021458f"),
+  suvSnow: img("1608050819323-87a1f3f617ba"),
+  jeepRoad: img("1612911912327-57b3aff278c4"),
+  snowForestCar: img("1677873240391-6cc5a1767185"),
+  mountainRoad: img("1712003430285-5c9761380929"),
+  coachSnow: img("1544620347-c4fd4a3d5957"),
+  tourBus: img("1759882608768-168d4c3a91c2"),
 };
 
 export type Destination = {
@@ -117,6 +168,16 @@ export const destinations: Destination[] = [
     altitude: "2,400 m",
     bestTime: "Jun – Sep",
   },
+  {
+    slug: "leh-ladakh",
+    name: "Leh Ladakh",
+    tagline: "Land of High Passes",
+    description:
+      "Cobalt Pangong lake, the sand dunes of Nubra, cliff-top monasteries and Khardung La — an epic road trip beyond Zoji La.",
+    image: photos.pangongLake,
+    altitude: "3,500 m",
+    bestTime: "May – Sep",
+  },
 ];
 
 export type ItineraryDay = { title: string; detail: string };
@@ -126,7 +187,7 @@ export type TourPackage = {
   title: string;
   duration: string;
   nights: number;
-  category: "Honeymoon" | "Family" | "Adventure" | "Winter" | "Offbeat" | "Classic";
+  category: "Honeymoon" | "Family" | "Adventure" | "Winter" | "Offbeat" | "Classic" | "Ladakh" | "International";
   tag?: string;
   image: string;
   gallery: string[];
@@ -152,6 +213,40 @@ const commonExclusions = [
   "Flights / train tickets",
   "Gondola tickets, pony rides & local union cabs",
   "Entry fees, lunch and personal expenses",
+  "Anything not mentioned in inclusions",
+];
+
+
+const ladakhInclusions = [
+  "Hotel & lakeside camp stays with breakfast & dinner",
+  "Private Innova / SUV for all transfers & sightseeing",
+  "Leh airport pick-up and drop",
+  "Inner Line Permits & environment fees arranged",
+  "Oxygen cylinder in the vehicle",
+  "24×7 on-trip support from our team",
+];
+
+const ladakhExclusions = [
+  "Flights to / from Leh",
+  "Monastery entry fees, camel safari & rafting",
+  "Bike rental (available on request)",
+  "Lunch and personal expenses",
+  "Anything not mentioned in inclusions",
+];
+
+const intlInclusions = [
+  "Handpicked hotels with daily breakfast",
+  "Airport transfers & sightseeing as per itinerary",
+  "English-speaking local guide on tour days",
+  "Visa guidance & documentation help",
+  "24×7 WhatsApp support from our team",
+];
+
+const intlExclusions = [
+  "International flights (we can book them for you)",
+  "Visa fees & travel insurance",
+  "Lunch, dinner & optional tours",
+  "Tips and personal expenses",
   "Anything not mentioned in inclusions",
 ];
 
@@ -377,11 +472,176 @@ export const packages: TourPackage[] = [
       { title: "Departure", detail: "Breakfast and airport drop." },
     ],
   },
+  {
+    slug: "leh-ladakh-adventure",
+    title: "Leh Ladakh Adventure",
+    duration: "6 Nights / 7 Days",
+    nights: 6,
+    category: "Ladakh",
+    tag: "High altitude",
+    image: photos.pangongLake,
+    gallery: [photos.thiksey, photos.pangongShore, photos.ladakhReflection],
+    route: ["Leh", "Nubra Valley", "Pangong Lake"],
+    summary:
+      "Cross Khardung La, ride a double-humped camel in Nubra and spend a starry night beside the ever-changing blues of Pangong.",
+    bestFor: "Adventurers, couples & friends",
+    season: "May – Sep",
+    highlights: [
+      "Night camp beside Pangong Lake",
+      "Khardung La & Chang La passes",
+      "Hunder sand dunes & Bactrian camels",
+      "Thiksey, Shey & Hemis monasteries",
+      "Indus–Zanskar Sangam & Magnetic Hill",
+    ],
+    inclusions: ladakhInclusions,
+    exclusions: ladakhExclusions,
+    itinerary: [
+      { title: "Arrive in Leh · Acclimatise", detail: "Airport pick-up and a full day of rest to adjust to the altitude. Easy evening walk to Shanti Stupa for sunset." },
+      { title: "Leh sightseeing", detail: "Hall of Fame, Gurudwara Pathar Sahib, Magnetic Hill and the turquoise Indus–Zanskar confluence at Sangam." },
+      { title: "Leh → Nubra Valley", detail: "Drive over Khardung La, one of the world's highest motorable passes. Evening camel safari on the Hunder dunes." },
+      { title: "Nubra → Pangong Lake", detail: "Follow the Shyok river to Pangong. Watch the lake shift from turquoise to deep blue and stay overnight in a lakeside camp." },
+      { title: "Pangong → Leh", detail: "Sunrise at the lake, then return via Chang La with stops at Thiksey and Shey monasteries." },
+      { title: "Hemis & Leh market", detail: "Visit Hemis, Ladakh's largest monastery, then shop for pashmina and apricots in the Leh bazaar." },
+      { title: "Departure", detail: "Breakfast and drop at Leh airport." },
+    ],
+  },
+  {
+    slug: "srinagar-leh-road-trip",
+    title: "Srinagar to Leh Road Trip",
+    duration: "7 Nights / 8 Days",
+    nights: 7,
+    category: "Ladakh",
+    tag: "Epic drive",
+    image: photos.suvPass,
+    gallery: [photos.ladakhRider, photos.sangam, photos.pangongBlue],
+    route: ["Srinagar", "Sonamarg", "Kargil", "Leh", "Nubra", "Pangong"],
+    summary:
+      "The legendary Himalayan highway — from Dal Lake over Zoji La, through Kargil's moonland to Leh, Nubra and Pangong.",
+    bestFor: "Road-trippers & bikers",
+    season: "Jun – Sep",
+    highlights: [
+      "Zoji La pass & Drass War Memorial",
+      "Lamayuru 'moonland' landscapes",
+      "Khardung La to Nubra Valley",
+      "Pangong Lake overnight camp",
+      "Option to ride Royal Enfield bikes",
+    ],
+    inclusions: [...ladakhInclusions.slice(0, 2), "Srinagar pick-up & Leh airport drop", ...ladakhInclusions.slice(3)],
+    exclusions: ladakhExclusions,
+    itinerary: [
+      { title: "Arrive in Srinagar", detail: "Airport pick-up, houseboat stay and a sunset shikara ride on Dal Lake." },
+      { title: "Srinagar → Kargil", detail: "Drive via Sonamarg and over Zoji La pass. Stop at the Kargil War Memorial in Drass." },
+      { title: "Kargil → Leh", detail: "Pass the Mulbekh Buddha, the moonland of Lamayuru and Fotu La before reaching Leh." },
+      { title: "Leh sightseeing", detail: "A gentle acclimatisation day: Shanti Stupa, Leh Palace, Magnetic Hill and the Sangam." },
+      { title: "Leh → Nubra Valley", detail: "Cross Khardung La into Nubra. Visit Diskit monastery and the Hunder sand dunes." },
+      { title: "Nubra → Pangong Lake", detail: "Drive along the Shyok river to Pangong and spend the night in a lakeside camp." },
+      { title: "Pangong → Leh", detail: "Return via Chang La with stops at Thiksey and Shey monasteries." },
+      { title: "Departure", detail: "Drop at Leh airport for your flight home." },
+    ],
+  },
+  {
+    slug: "vietnam-discovery",
+    title: "Vietnam Discovery",
+    duration: "6 Nights / 7 Days",
+    nights: 6,
+    category: "International",
+    tag: "New",
+    image: photos.halongSunset,
+    gallery: [photos.hoiAnBridge, photos.halongCruise, photos.riceTerraces],
+    route: ["Hanoi", "Ha Long Bay", "Da Nang", "Hoi An"],
+    summary:
+      "Sail between the limestone islands of Ha Long Bay, walk the Golden Bridge and float lanterns on the river in old Hoi An.",
+    bestFor: "Couples, friends & families",
+    season: "Oct – Apr",
+    highlights: [
+      "Overnight cruise on Ha Long Bay",
+      "Golden Bridge at Ba Na Hills",
+      "Lantern-lit Hoi An ancient town",
+      "Hanoi Old Quarter & water puppets",
+      "Kayaking through limestone caves",
+    ],
+    inclusions: [...intlInclusions, "Ha Long Bay overnight cruise with meals"],
+    exclusions: intlExclusions,
+    itinerary: [
+      { title: "Arrive in Hanoi", detail: "Airport pick-up and hotel check-in. Evening walk through the Old Quarter and a traditional water puppet show." },
+      { title: "Hanoi → Ha Long Bay cruise", detail: "Board an overnight cruise among thousands of limestone islands. Kayak into hidden caves and watch the sunset from the deck." },
+      { title: "Ha Long → Da Nang", detail: "Tai chi on deck at sunrise, return to Hanoi and take a short flight to Da Nang." },
+      { title: "Ba Na Hills & Golden Bridge", detail: "Ride the cable car up to Ba Na Hills and walk the famous Golden Bridge held up by giant stone hands." },
+      { title: "Hoi An ancient town", detail: "Explore the yellow-walled old town, tailor shops and the Japanese Bridge, then release a lantern on the Thu Bon river." },
+      { title: "Beach & Marble Mountains", detail: "Relax on My Khe beach or explore the cave pagodas of the Marble Mountains." },
+      { title: "Departure", detail: "Breakfast and drop at Da Nang airport." },
+    ],
+  },
+  {
+    slug: "magical-malaysia",
+    title: "Magical Malaysia",
+    duration: "5 Nights / 6 Days",
+    nights: 5,
+    category: "International",
+    tag: "Family favourite",
+    image: photos.petronasNight,
+    gallery: [photos.langkawiSkyBridge, photos.langkawiBoats, photos.petronasDusk],
+    route: ["Kuala Lumpur", "Genting Highlands", "Langkawi"],
+    summary:
+      "Big-city lights at the Petronas Towers, the cool air of Genting Highlands and the beaches and Sky Bridge of Langkawi.",
+    bestFor: "Families & first-time international travellers",
+    season: "All year",
+    highlights: [
+      "Petronas Twin Towers & KLCC",
+      "Batu Caves & KL city tour",
+      "Genting Highlands by cable car",
+      "Langkawi SkyCab & Sky Bridge",
+      "Island-hopping & mangrove tour",
+    ],
+    inclusions: intlInclusions,
+    exclusions: intlExclusions,
+    itinerary: [
+      { title: "Arrive in Kuala Lumpur", detail: "Airport pick-up and hotel check-in. Evening at KLCC park and the lit-up Petronas Twin Towers." },
+      { title: "Kuala Lumpur city tour", detail: "Batu Caves, King's Palace, Independence Square and Petronas Skybridge (optional)." },
+      { title: "Genting Highlands", detail: "Day trip by the Awana Skyway cable car to the cool hill resort, with theme parks and premium outlets." },
+      { title: "Fly to Langkawi", detail: "Short flight to Langkawi and a relaxed evening on Pantai Cenang beach." },
+      { title: "Langkawi SkyCab & islands", detail: "Ride the SkyCab to the curved Sky Bridge, then go island-hopping and eagle-watching through the mangroves." },
+      { title: "Departure", detail: "Breakfast and drop at Langkawi airport." },
+    ],
+  },
+  {
+    slug: "mauritius-island-escape",
+    title: "Mauritius Island Escape",
+    duration: "6 Nights / 7 Days",
+    nights: 6,
+    category: "International",
+    tag: "Island honeymoon",
+    image: photos.leMorne,
+    gallery: [photos.mauritiusSandbar, photos.chamarelFalls, photos.mauritiusResort],
+    route: ["North Coast", "Île aux Cerfs", "Chamarel", "Le Morne"],
+    summary:
+      "Turquoise lagoons, the 'underwater waterfall' off Le Morne, coloured earth at Chamarel and lazy days on white-sand beaches.",
+    bestFor: "Honeymooners & beach lovers",
+    season: "All year · best May – Dec",
+    highlights: [
+      "Beach resort stay with sea views",
+      "Speedboat to Île aux Cerfs",
+      "Seven Coloured Earth & Chamarel falls",
+      "Catamaran cruise with dolphins",
+      "Port Louis & Caudan Waterfront",
+    ],
+    inclusions: [...intlInclusions, "Honeymoon inclusions on request"],
+    exclusions: intlExclusions,
+    itinerary: [
+      { title: "Arrive in Mauritius", detail: "Meet and greet at the airport and transfer to your beach resort. Evening at leisure by the lagoon." },
+      { title: "North island tour", detail: "Port Louis market, Caudan Waterfront, Pamplemousses botanical garden and Cap Malheureux's red-roofed church." },
+      { title: "Île aux Cerfs", detail: "Speedboat to Île aux Cerfs for white sand, clear water and optional parasailing and water sports." },
+      { title: "South island tour", detail: "Grand Bassin, Trou aux Cerfs crater, Chamarel waterfall and the Seven Coloured Earth." },
+      { title: "Catamaran cruise", detail: "Optional cruise with dolphin watching and snorkelling, with a barbecue lunch on board." },
+      { title: "Free day at Le Morne", detail: "Spa, beach and sunset views of the Le Morne Brabant mountain." },
+      { title: "Departure", detail: "Breakfast and drop at the airport." },
+    ],
+  },
 ];
 
-export const categories = ["All", "Classic", "Honeymoon", "Family", "Winter", "Offbeat"] as const;
+export const categories = ["All", "Classic", "Honeymoon", "Family", "Winter", "Offbeat", "Ladakh", "International"] as const;
 
-export type GalleryItem = { src: string; alt: string; group: "Lakes" | "Snow" | "Meadows" | "Culture"; tall?: boolean };
+export type GalleryItem = { src: string; alt: string; group: string; tall?: boolean };
 
 export const gallery: GalleryItem[] = [
   { src: photos.heroHouseboat, alt: "Houseboat on Dal Lake beneath snow peaks", group: "Lakes", tall: true },
@@ -400,7 +660,69 @@ export const gallery: GalleryItem[] = [
   { src: photos.gulmargLift, alt: "Ski lift on a snowy Gulmarg slope", group: "Snow", tall: true },
   { src: photos.flowerField, alt: "Field of spring flowers in Kashmir", group: "Meadows" },
   { src: photos.boatman, alt: "Boatman in the middle of a Kashmir lake", group: "Culture", tall: true },
+  { src: photos.pangongLake, alt: "Pangong Lake under a clear Ladakh sky", group: "Ladakh" },
+  { src: photos.sangam, alt: "Indus and Zanskar rivers meeting at Sangam", group: "Ladakh", tall: true },
+  { src: photos.thiksey, alt: "Thiksey Monastery near Leh", group: "Ladakh" },
+  { src: photos.ladakhRider, alt: "Rider on an open Ladakh highway", group: "Ladakh" },
+  { src: photos.ladakhMonastery, alt: "Monastery beneath snow peaks in Ladakh", group: "Ladakh", tall: true },
+  { src: photos.halongSunset, alt: "Ha Long Bay islands at sunset, Vietnam", group: "International" },
+  { src: photos.hoiAnLanterns, alt: "Silk lanterns in Hoi An, Vietnam", group: "International", tall: true },
+  { src: photos.leMorne, alt: "Le Morne peninsula and lagoon, Mauritius", group: "International" },
+  { src: photos.petronasDusk, alt: "Petronas Twin Towers, Kuala Lumpur", group: "International", tall: true },
+  { src: photos.langkawiSkyBridge, alt: "Langkawi Sky Bridge, Malaysia", group: "International" },
+  { src: photos.mauritiusSandbar, alt: "White sandbar and turquoise sea, Mauritius", group: "International" },
+  { src: photos.hoiAnBridge, alt: "Lantern-lit bridge in Hoi An at night", group: "International" },
 ];
+
+export const galleryGroups = ["All", "Lakes", "Snow", "Meadows", "Culture", "Ladakh", "International"];
+
+/** Holidays beyond the Kashmir valley, shown on the home page. */
+export const beyond = [
+  { name: "Leh Ladakh", note: "High passes & Pangong", image: photos.pangongLake, slug: "leh-ladakh-adventure" },
+  { name: "Vietnam", note: "Ha Long Bay & Hoi An", image: photos.halongSunset, slug: "vietnam-discovery" },
+  { name: "Malaysia", note: "Kuala Lumpur & Langkawi", image: photos.petronasNight, slug: "magical-malaysia" },
+  { name: "Mauritius", note: "Lagoons & island bliss", image: photos.leMorne, slug: "mauritius-island-escape" },
+];
+
+export type Vehicle = {
+  name: string;
+  models: string;
+  seats: string;
+  luggage: string;
+  idealFor: string;
+  image: string;
+  tag?: string;
+  /** CSS object-position, for photos whose subject is not centred. */
+  focus?: string;
+};
+
+/** Fleet shown on the Transport page. Photos are representative. */
+export const fleet: Vehicle[] = [
+  { name: "Toyota Innova Crysta", models: "Innova Crysta · Ertiga", seats: "6–7", luggage: "4 bags", idealFor: "Families, honeymooners & airport transfers", image: photos.innova, tag: "Most booked" },
+  { name: "Sedan", models: "Swift Dzire · Toyota Etios · Honda Amaze", seats: "4", luggage: "2 bags", idealFor: "Couples & city sightseeing", image: photos.sedanRoad },
+  { name: "SUV / 4×4", models: "Scorpio · XUV700 · Jeep Compass", seats: "6–7", luggage: "4 bags", idealFor: "Ladakh passes, Gurez & snowy roads", image: photos.suvPass, tag: "Mountain ready" },
+  { name: "Tempo Traveller", models: "Force Tempo Traveller with push-back seats", seats: "12–17", luggage: "10+ bags", idealFor: "Groups & extended families", image: photos.tourBus, focus: "50% 88%" },
+  { name: "Luxury Coach", models: "AC mini-coach & 45-seater bus", seats: "25–45", luggage: "Large hold", idealFor: "Corporate, school & pilgrim groups", image: photos.coachSnow },
+  { name: "Royal Enfield Bikes", models: "Himalayan · Classic 350", seats: "1–2 riders", luggage: "Saddle bags", idealFor: "Srinagar–Leh & Ladakh road trips", image: photos.ladakhRider, tag: "For riders" },
+];
+
+export const transportGallery: GalleryItem[] = [
+  { src: photos.innova, alt: "White Toyota Innova Crysta", group: "Cars" },
+  { src: photos.suvPass, alt: "SUV parked on a high Ladakh pass", group: "SUVs & 4×4" },
+  { src: photos.jeepRoad, alt: "4×4 on a mountain road", group: "SUVs & 4×4", tall: true },
+  { src: photos.coachSnow, alt: "Tourist coach near snow mountains at dusk", group: "Coaches" },
+  { src: photos.mountainRoad, alt: "Car on a winding mountain road", group: "On the road" },
+  { src: photos.suvSnow, alt: "White SUV in deep snow", group: "SUVs & 4×4" },
+  { src: photos.ladakhHighway, alt: "Empty highway towards snow peaks", group: "On the road", tall: true },
+  { src: photos.sedanRoad, alt: "Car on a tree-lined road", group: "Cars" },
+  { src: photos.tourBus, alt: "White tourist bus on the highway", group: "Coaches", tall: true },
+  { src: photos.suvLadakh, alt: "SUV in a Ladakh valley", group: "SUVs & 4×4" },
+  { src: photos.pangongBikes, alt: "Motorbikes parked by Pangong Lake", group: "On the road" },
+  { src: photos.snowForestCar, alt: "Car driving through a snowy pine forest", group: "On the road", tall: true },
+  { src: photos.ladakhRider, alt: "Biker on a Ladakh highway", group: "On the road" },
+];
+
+export const transportGroups = ["All", "Cars", "SUVs & 4×4", "Coaches", "On the road"];
 
 // TODO: replace with real reviews from Blessup Holidays travellers before launch.
 export const testimonials = [
@@ -418,12 +740,14 @@ export const faqs = [
   { q: "How do I book a trip with Blessup Holidays?", a: "Send us an enquiry on WhatsApp, call us or fill in the contact form. We'll share a detailed itinerary and quote, and confirm your booking once you're happy with the plan." },
   { q: "Is Kashmir safe for tourists and families?", a: "Yes. Thousands of families, couples and solo travellers visit every month. Our local team stays in touch throughout your trip and is available 24×7 on call and WhatsApp." },
   { q: "Do you arrange airport pick-up and cabs?", a: "Yes. All our packages include Srinagar airport pick-up and drop, plus a private cab with an experienced local driver for transfers and sightseeing." },
+  { q: "Can I book only a cab or transport?", a: "Yes. Our fleet of sedans, Innova Crystas, SUVs, Tempo Travellers and coaches can be booked on its own for airport transfers, sightseeing or the Srinagar–Leh highway. Send the route and dates on WhatsApp for a fare." },
+  { q: "Do you plan Ladakh and international trips too?", a: "Yes. Alongside Kashmir we run Leh Ladakh road trips and holidays to Vietnam, Malaysia and Mauritius, including hotels, transfers, sightseeing and visa guidance." },
   { q: "Are houseboat stays included?", a: "Most of our packages include at least one night on a deluxe or premium houseboat on Dal or Nigeen Lake. Tell us if you'd like more nights on the water." },
 ];
 
 export const stats = [
-  { value: 6, suffix: "+", label: "Iconic destinations" },
-  { value: 7, suffix: "", label: "Curated packages" },
+  { value: 10, suffix: "+", label: "Destinations" },
+  { value: 12, suffix: "", label: "Curated packages" },
   { value: 24, suffix: "×7", label: "On-trip support" },
   { value: 100, suffix: "%", label: "Customisable trips" },
 ];

@@ -17,6 +17,7 @@
   --color-gold-600: #a8823f;
   --color-gold-500: #c29a55;
   --color-gold-400: #d4b072;
+  --color-gold-300: #e0c58f;
   --color-gold-200: #ecdcb6;
   --color-cream-50: #fcfaf5;
   --color-cream-100: #f7f3ea;
@@ -115,6 +116,14 @@ body {
   backdrop-filter: blur(18px) saturate(140%);
   -webkit-backdrop-filter: blur(18px) saturate(140%);
   border: 1px solid rgba(252, 250, 245, 0.22);
+}
+
+/* If JavaScript is slow or blocked, never let the intro hide the site for more than a few seconds. */
+.preloader-failsafe {
+  animation: bh-failsafe 0.6s ease 4s forwards;
+}
+@keyframes bh-failsafe {
+  to { opacity: 0; visibility: hidden; pointer-events: none; }
 }
 
 .no-scrollbar::-webkit-scrollbar { display: none; }

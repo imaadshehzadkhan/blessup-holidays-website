@@ -43,7 +43,7 @@ export default function Preloader() {
     }
     w.__bhIntro = "playing";
     const start = performance.now();
-    const dur = 1900;
+    const dur = 1400;
     let raf = 0;
     const loop = (t: number) => {
       const p = Math.min(1, (t - start) / dur);
@@ -73,7 +73,7 @@ export default function Preloader() {
       {show && (
         <motion.div
           key="preloader"
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-pine-950 text-cream-50"
+          className="preloader-failsafe fixed inset-0 z-[100] flex items-center justify-center bg-pine-950 text-cream-50"
           exit={{ clipPath: "inset(0 0 100% 0)" }}
           initial={{ clipPath: "inset(0 0 0% 0)" }}
           transition={{ duration: 1.1, ease: [0.76, 0, 0.24, 1] }}

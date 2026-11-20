@@ -82,7 +82,7 @@ export default function Navbar() {
           <div className="flex items-center gap-2">
             <a
               href={`tel:${site.phones[0].raw}`}
-              className={`hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors md:flex ${
+              className={`hidden items-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition-colors md:flex lg:hidden xl:flex ${
                 light ? "text-cream-50 hover:bg-cream-50/10" : "text-pine-900 hover:bg-pine-900/5"
               }`}
             >

@@ -46,7 +46,7 @@ export default function Hero() {
   const [month, setMonth] = useState("");
   const [pax, setPax] = useState("2 Adults");
 
-  const quickMsg = `Hello Blessup Holidays! 👋\n\nI'd like a quote for a Kashmir trip.\n• Destination: ${dest}\n• Travel month: ${month || "Flexible"}\n• Travellers: ${pax}\n\nPlease share the best package.`;
+  const quickMsg = `Hello Blessup Holidays! 👋\n\nI'd like a trip quote.\n• Destination: ${dest}\n• Travel month: ${month || "Flexible"}\n• Travellers: ${pax}\n\nPlease share the best package.`;
 
   return (
     <section ref={ref} className="relative h-[100svh] min-h-[680px] overflow-hidden bg-pine-950 text-cream-50">
@@ -172,6 +172,9 @@ export default function Hero() {
                 <option key={d.slug}>{d.name}</option>
               ))}
               <option>Complete Kashmir</option>
+              <option>Vietnam</option>
+              <option>Malaysia</option>
+              <option>Mauritius</option>
             </select>
           </span>
         </label>

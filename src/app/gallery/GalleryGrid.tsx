@@ -4,16 +4,23 @@ import Image from "next/image";
 import { AnimatePresence, LayoutGroup, motion } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
-import { gallery } from "@/lib/data";
+import { gallery, galleryGroups, type GalleryItem } from "@/lib/data";
 import { useLenis } from "@/components/SmoothScroll";
 
-const groups = ["All", "Lakes", "Snow", "Meadows", "Culture"] as const;
-
-export default function GalleryGrid() {
-  const [group, setGroup] = useState<(typeof groups)[number]>("All");
+export default function GalleryGrid({
+  photos = gallery,
+  groups = galleryGroups,
+  id = "gal",
+}: {
+  photos?: GalleryItem[];
+  groups?: string[];
+  /** Unique prefix so two grids never share a layoutId. */
+  id?: string;
+}) {
+  const [group, setGroup] = useState("All");
   const [index, setIndex] = useState<number | null>(null);
   const lenis = useLenis();
-  const items = group === "All" ? gallery : gallery.filter((g) => g.group === group);
+  const items = group === "All" ? photos : photos.filter((g) => g.group === group);
 
   const close = useCallback(() => setIndex(null), []);
   const step = useCallback((d: number) => setIndex((i) => (i === null ? i : (i + d + items.length) % items.length)), [items.length]);
@@ -47,7 +54,7 @@ export default function GalleryGrid() {
               group === g ? "text-cream-50" : "text-pine-900/70 ring-1 ring-pine-900/10 hover:text-pine-900"
             }`}
           >
-            {group === g && <motion.span layoutId="gal-pill" className="absolute inset-0 rounded-full bg-pine-900" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
+            {group === g && <motion.span layoutId={`${id}-pill`} className="absolute inset-0 rounded-full bg-pine-900" transition={{ type: "spring", stiffness: 380, damping: 30 }} />}
             <span className="relative">{g}</span>
           </button>
         ))}
@@ -102,7 +109,7 @@ export default function GalleryGrid() {
                 className="relative h-[78vh] w-full max-w-6xl"
                 onClick={(e) => e.stopPropagation()}
               >
-                <Image src={items[index].src.replace("w=1800", "w=2400")} alt={items[index].alt} fill sizes="100vw" className="object-contain" />
+                <Image src={items[index].src} alt={items[index].alt} fill sizes="100vw" className="object-contain" />
               </motion.div>
             </AnimatePresence>
             <p className="absolute bottom-6 left-1/2 -translate-x-1/2 text-center text-sm text-cream-50/80">

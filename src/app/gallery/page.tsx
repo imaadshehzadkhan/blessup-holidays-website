@@ -11,7 +11,7 @@ import GalleryGrid from "./GalleryGrid";
 export const metadata: Metadata = {
   title: "Gallery, Reviews & FAQs — Kashmir Through Our Lens",
   description:
-    "Photos of Dal Lake, Gulmarg, Pahalgam and Sonamarg, traveller reviews and answers to common questions about planning a Kashmir holiday with Blessup Holidays.",
+    "Photos of Dal Lake, Gulmarg, Pahalgam, Sonamarg, Leh Ladakh, Vietnam, Malaysia and Mauritius, traveller reviews and answers to common questions about planning a Kashmir holiday with Blessup Holidays.",
   alternates: { canonical: "/gallery" },
 };
 

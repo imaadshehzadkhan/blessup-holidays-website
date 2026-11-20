@@ -3,6 +3,7 @@ import Intro from "@/components/home/Intro";
 import DestinationMarquee from "@/components/home/DestinationMarquee";
 import HorizontalDestinations from "@/components/home/HorizontalDestinations";
 import FeaturedPackages from "@/components/home/FeaturedPackages";
+import BeyondKashmir from "@/components/home/BeyondKashmir";
 import SeasonalOffer from "@/components/home/SeasonalOffer";
 import WhyUs from "@/components/home/WhyUs";
 import GalleryRows from "@/components/home/GalleryRows";
@@ -20,6 +21,7 @@ export default function Home() {
       <div className="h-16 bg-cream-100" />
       <HorizontalDestinations />
       <FeaturedPackages />
+      <BeyondKashmir />
       <SeasonalOffer />
       <WhyUs />
       <GalleryRows />

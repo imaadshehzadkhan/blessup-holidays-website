@@ -1,8 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  // Static HTML export: `next build` writes the whole site to ./out
+  output: "export",
+  // Emit /about/index.html etc. so any static host serves clean URLs without rewrites
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {
@@ -12,15 +14,9 @@ const nextConfig: NextConfig = {
     },
   },
   images: {
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
     qualities: [70, 75, 85],
-    formats: ["image/avif", "image/webp"],
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-        pathname: "/**",
-      },
-    ],
   },
 };
 
